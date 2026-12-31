@@ -1,0 +1,243 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          data work.WAGE19;
+5            input ID Year edu hr wage famearn selfempl salaried married numkid age locunemp;
+6            datalines;
+106        ;
+107        run;
+
+NOTE: The data set WORK.WAGE19 has 99 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        data hw2;
+110        set work.WAGE19;
+111        run;
+
+NOTE: There were 99 observations read from the data set WORK.WAGE19.
+NOTE: The data set WORK.HW2 has 99 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        data hw;
+114        set hw2;
+115        wage = log(wage);
+116        run;
+
+NOTE: There were 99 observations read from the data set WORK.HW2.
+NOTE: The data set WORK.HW has 99 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117
+118        * checking correlations;
+119
+120        proc corr data = hw;
+121          var edu hr famearn selfempl salaried married numkid age locunemp;
+122        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+123
+124        * Model 1;
+125
+126        proc reg data = hw;
+127        model wage = edu hr selfempl salaried married numkid age locunemp/vif collinoint;
+128        run;
+129
+130        * adding variables to the data to find best models;
+131
+132        data hello;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+133        set hw;
+134        run;
+
+NOTE: There were 99 observations read from the data set WORK.HW.
+NOTE: The data set WORK.HELLO has 99 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135        proc sql;
+136         alter table hello add agesqr numeric(10);
+NOTE: Table hello altered.
+137        run;
+138        proc sql;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139          update hello
+140                   set agesqr = age*age;
+NOTE: 99 row(s) updated in hello.
+141        RUN;
+142        proc sql;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+143         alter table hello add hrsqr numeric(10);
+NOTE: Table hello altered.
+144        run;
+145        proc sql;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146          update hello
+147                   set hrsqr = hr*hr;
+NOTE: 99 row(s) updated in hello.
+148        RUN;
+149        proc sql;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+150         alter table hello add edusal numeric(10);
+NOTE: Table hello altered.
+151        run;
+152        proc sql;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+153          update hello
+154                   set edusal = edu*salaried;
+NOTE: 99 row(s) updated in hello.
+155        RUN;
+156
+157        *Models obtained by adding and removing required variables;
+158
+159        proc reg data = hello;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+160        model wage = edu edusal hr selfempl salaried married numkid age locunemp/vif collinoint;
+161        run;
+162
+163
+164        * white test of model1;
+165
+166        proc model data = hw;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+167        parms b0 b1 b2 b3 b4 b5 b6 b7;
+168        wage = b0 + b1*edu + b2*selfempl + b3*salaried + b4*married + b5*numkid+ b6*age+ b7*locunemp;
+169        fit wage/white;
+170        run;
+171
+172        *Q2;
+173
+174        PROC sgscatter  DATA = hw;
+NOTE:   Equations: 1, Parameters: 8, FIT statements: 1, SOLVE statements: 0
+NOTE: The Final Convergence Criteria table (ODS ConvCrit: R, PPC, RPC, Object, Trace(S), Objective Value) is not produced by PROC MODEL in Jenner -- those convergence measures are internal to the SAS minimizer and are not available here (see SAS spec etsug#03786, etsug#03672).
+NOTE: PROCEDURE MODEL used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+175           PLOT wage * age;
+176        RUN;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+177
+178        proc corr data = hw;
+179        var wage age;
+180        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+181
+182        proc loess data=hw;
+183         model wage= age;
+184         ods output OutputStatistics=Results;
+185        run;
+NOTE: The data set WORK.RESULTS has 99 observations and 4 variables.
+NOTE: PROCEDURE LOESS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+186
+187        proc reg data = hello;
+188        model wage = age agesqr;
+189        run;
+190
+191
+192        * Q3 ;
+193
+194        proc reg data = hw;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+195        model wage = edu famearn hr selfempl salaried married numkid age locunemp/vif collinoint;
+196        run;
+197
+198        proc corr data = hw;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199          var wage famearn;
+200        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+201
+202
+203
+204
+205        * Q4 ;
+206
+207
+208        proc panel data=hw;
+209        id ID Year;
+210        model wage = edu hr selfempl salaried married numkid age locunemp/fixone fixtwo ranone rantwo;
+211        run;
+NOTE: PROCEDURE PANEL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+212
+213
+214
+215
+216

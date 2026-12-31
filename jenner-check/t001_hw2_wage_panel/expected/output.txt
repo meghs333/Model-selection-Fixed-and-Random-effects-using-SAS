@@ -1,0 +1,580 @@
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     1
+
+                                                   The CORR Procedure
+
+            9  Variables:  edu      hr       famearn  selfempl salaried married  numkid   age      locunemp
+
+
+                                                   Simple Statistics
+
+                   Variable         N         Mean      Std Dev         Sum     Minimum       Maximum
+
+                   edu             99     13.54545      2.67747        1341     4.00000      17.00000
+                   hr              99   2133.76768    633.06554      211243     0.00000    5140.00000
+                   famearn         99  48778.97778  27325.66098     4829119  2403.30000  146603.20000
+                   selfempl        99      0.13131      0.33946    13.00000     0.00000       1.00000
+                   salaried        99      0.56566      0.49819    56.00000     0.00000       1.00000
+                   married         99      0.95960      0.19791    95.00000     0.00000       1.00000
+                   numkid          99      1.09091      1.06991   108.00000     0.00000       4.00000
+                   age             99     44.90909      9.43300        4446    26.00000      60.00000
+                   locunemp        99      7.14646      1.76978   707.50000     3.80000      11.20000
+
+
+                                        Pearson Correlation Coefficients, N = 99
+                                              Prob > |r| under H0: Rho=0
+
+                   edu            hr       famearn      selfempl      salaried       married        numkid           age
+
+edu            1.00000       0.06805       0.44356      -0.00102       0.43187       0.13830       0.09294      -0.40527
+                              0.5033        <.0001        0.9920        <.0001        0.1722        0.3602        <.0001
+
+hr             0.06805       1.00000       0.35608      -0.03086       0.17588       0.06915       0.16399       0.00168
+                0.5033                      0.0003        0.7617        0.0816        0.4964        0.1048        0.9868
+
+famearn        0.44356       0.35608       1.00000      -0.25828       0.45121       0.24921      -0.08353      -0.09528
+                <.0001        0.0003                      0.0098        <.0001        0.0129        0.4111        0.3482
+
+selfempl      -0.00102      -0.03086      -0.25828       1.00000      -0.26268       0.07978       0.24775      -0.29259
+                0.9920        0.7617        0.0098                      0.0086        0.4325        0.0134        0.0033
+
+salaried       0.43187       0.17588       0.45121      -0.26268       1.00000       0.23417       0.15141      -0.30596
+                <.0001        0.0816        <.0001        0.0086                      0.0197        0.1346        0.0021
+
+married        0.13830       0.06915       0.24921       0.07978       0.23417       1.00000       0.11391      -0.22062
+                0.1722        0.4964        0.0129        0.4325        0.0197                      0.2616        0.0282
+
+numkid         0.09294       0.16399      -0.08353       0.24775       0.15141       0.11391       1.00000      -0.37326
+                0.3602        0.1048        0.4111        0.0134        0.1346        0.2616                      0.0001
+
+age           -0.40527       0.00168      -0.09528      -0.29259      -0.30596      -0.22062      -0.37326       1.00000
+                <.0001        0.9868        0.3482        0.0033        0.0021        0.0282        0.0001
+
+locunemp      -0.16239      -0.06228      -0.32579      -0.03404      -0.05326       0.28801       0.06511       0.13210
+                0.1083        0.5403        0.0010        0.7380        0.6006        0.0038        0.5220        0.1924
+
+
+                                                               locunemp
+
+                                                 edu           -0.16239
+                                                                 0.1083
+
+                                                 hr            -0.06228
+                                                                 0.5403
+
+                                                 famearn       -0.32579
+                                                                 0.0010
+
+                                                 selfempl      -0.03404
+                                                                 0.7380
+
+                                                 salaried      -0.05326
+                                                                 0.6006
+
+                                                 married        0.28801
+                                                                 0.0038
+
+                                                 numkid         0.06511
+                                                                 0.5220
+
+                                                 age            0.13210
+                                                                 0.1924
+
+                                                 locunemp       1.00000
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     2
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: wage                                                
+
+                                         Number of Observations Read        99
+                                         Number of Observations Used        99
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   8  20.48363   2.56045     14.09    <.0001
+                           Error                  90  16.35471   0.18172                    
+                           Corrected Total        98  36.83833                              
+
+                               Root MSE             0.42629    R-Square            0.5560
+                               Dependent Mean       2.72039    Adj R-Sq            0.5166
+                               Coeff Var           15.66999
+
+                                                  Parameter Estimates                            
+
+                                             Parameter    Standard                       Variance
+                      Variable         DF     Estimate       Error   t Value  Pr > |t|  Inflation
+                      ---------  --------  -----------  ----------  --------  --------  ---------
+                      Intercept         1      0.35362     0.51188      0.69    0.4914          0
+                      edu               1      0.08571     0.01902      4.51    <.0001    1.39868
+                      hr                1  -0.00023160  0.00007070     -3.28    0.0015    1.08042
+                      selfempl          1     -0.65946     0.14732     -4.48    <.0001    1.34875
+                      salaried          1      0.19804     0.10844      1.83    0.0711    1.57387
+                      married           1      1.26185     0.24279      5.20    <.0001    1.24516
+                      numkid            1      0.08987     0.04547      1.98    0.0512    1.27621
+                      age               1      0.01397     0.00584      2.39    0.0190    1.63940
+                      locunemp          1     -0.03660     0.02662     -1.37    0.1727    1.19738
+
+                                                    Collinearity Diagnostics (intercept adjusted)                                                    
+
+                      Condition  -----------------------------------------------Proportion of Variation----------------------------------------------
+  Number  Eigenvalue      Index           edu            hr        selfempl        salaried       married          numkid           age      locunemp
+--------  ----------  ---------  ------------  ------------  --------------  --------------  ------------  --------------  ------------  ------------
+       1     2.09101    1.00000       0.07543       0.01383         0.00680         0.06214       0.03624         0.05188       0.08374       0.00185
+       2     1.41028    1.21766       0.03609       0.01654         0.24359         0.09516       0.00649         0.07498       0.01857       0.02355
+       3     1.29272    1.27182       0.01521       0.00239         0.02786         0.00900       0.20591      0.00022135       0.01551       0.34731
+       4     1.03699    1.42001       0.04805       0.65288      0.00004783      0.00027720       0.01781         0.09822       0.02411       0.00351
+       5     0.75535    1.66382       0.02440       0.16215         0.13239         0.02992       0.24258         0.40437       0.00340       0.05447
+       6     0.57416    1.90836       0.51026       0.04454         0.04055         0.03287       0.26985         0.01191       0.01856       0.41071
+       7     0.43237    2.19912       0.28341       0.05241         0.03683         0.16265       0.21111         0.35656       0.39627       0.15580
+       8     0.40712    2.26631       0.00716       0.05526         0.51194         0.60798       0.01000         0.00185       0.43983       0.00279
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     3
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: wage                                                
+
+                                         Number of Observations Read        99
+                                         Number of Observations Used        99
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   9  20.54578   2.28286     12.47    <.0001
+                           Error                  89  16.29256   0.18306                    
+                           Corrected Total        98  36.83833                              
+
+                               Root MSE             0.42786    R-Square            0.5577
+                               Dependent Mean       2.72039    Adj R-Sq            0.5130
+                               Coeff Var           15.72780
+
+                                                  Parameter Estimates                            
+
+                                             Parameter    Standard                       Variance
+                      Variable         DF     Estimate       Error   t Value  Pr > |t|  Inflation
+                      ---------  --------  -----------  ----------  --------  --------  ---------
+                      Intercept         1      0.40308     0.52073      0.77    0.4409          0
+                      edu               1      0.07675     0.02451      3.13    0.0024    2.30528
+                      edusal            1      0.02687     0.04612      0.58    0.5616   62.21118
+                      hr                1  -0.00022981  0.00007103     -3.24    0.0017    1.08244
+                      selfempl          1     -0.63596     0.15327     -4.15    <.0001    1.44909
+                      salaried          1     -0.16752     0.63676     -0.26    0.7931   53.87280
+                      married           1      1.24427     0.24555      5.07    <.0001    1.26426
+                      numkid            1      0.10237     0.05042      2.03    0.0453    1.55813
+                      age               1      0.01439     0.00591      2.43    0.0169    1.66495
+                      locunemp          1     -0.03176     0.02798     -1.13    0.2595    1.31301
+
+                                                           Collinearity Diagnostics (intercept adjusted)                                                            
+
+                      Condition  ------------------------------------------------------Proportion of Variation------------------------------------------------------
+  Number  Eigenvalue      Index             edu          edusal              hr        selfempl        salaried       married       numkid          age     locunemp
+--------  ----------  ---------  --------------  --------------  --------------  --------------  --------------  ------------  -----------  -----------  -----------
+       1     2.77194    1.00000         0.02682         0.00177         0.00724         0.00156         0.00195       0.01374      0.00741      0.02589      0.00159
+       2     1.61877    1.30857      0.00042434      0.00058084      0.00001159         0.17234      0.00052075       0.01997      0.09607      0.07516      0.00211
+       3     1.29487    1.46311         0.01454      0.00000455      0.00052593         0.01039      0.00007873       0.20271      0.00138      0.01295      0.33406
+       4     1.04041    1.63226         0.02004      0.00002365         0.68245         0.00251      0.00000585       0.01315      0.07125      0.02296      0.00378
+       5     0.76183    1.90749         0.03342      0.00012215         0.16680         0.07454      0.00064890       0.25349      0.33302      0.00145      0.04774
+       6     0.58253    2.18138         0.39107      0.00040737         0.04007      0.00009176         0.00120       0.19899      0.00125      0.00533      0.31931
+       7     0.49562    2.36492         0.05029         0.00265      0.00067545         0.60965         0.00502       0.19427      0.08723      0.04106      0.10100
+       8     0.42545    2.55252         0.08851      0.00008848         0.09932         0.07345      0.00010338       0.09160      0.21280      0.80357      0.10368
+       9     0.00858   17.97889         0.37488         0.99436         0.00290         0.05548         0.99048       0.01207      0.18961      0.01163      0.08673
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     4
+
+
+                            Model Summary
+
+  Model Variables                                   1
+  Parameters                                        8
+  Equations                                         1
+  Number of Statements                              1
+
+  Model Variables    wage
+  Parameters         b0 b1 b2 b3 b4 b5 b6 b7
+  Equations          wage
+
+
+                                                  The MODEL Procedure
+
+                     Dependent Variable: wage
+
+                Nonlinear OLS Summary of Residual Errors
+
+                    DF        DF
+  Equation       Model     Error          SSE          MSE   Root MSE   R-Square   Adj R-Sq
+  -----------  -------  --------  -----------  -----------  ---------  ---------  ---------
+  WAGE               8        91  18.30456897  0.201149110  0.4484965  0.5031108  0.4648886
+  -----------  -------  --------  -----------  -----------  ---------  ---------  ---------
+
+                     OLS Estimation Summary
+
+                      Minimization Summary
+
+  Parameters Estimated                              8
+  Method                                        Gauss
+  Iterations                                        1
+
+  ---------------------------------------------------------------
+  Number of Observations                           99
+  DF (Error)                                       91
+  SSE                                         18.3046
+  MSE                                        0.201149
+  R-Square                                     0.5031
+  Adj R-Sq                                     0.4649
+  Converged                                       Yes
+  ---------------------------------------------------------------
+
+                     Observations Processed
+
+  Read                                      99
+  Solved                                    99
+
+
+                       Nonlinear OLS Parameter Estimates
+
+                                   Approx                    Approx
+  Parameter      Estimate        Std Err    t Value    Pr > |t|
+  -----------  ------------  ------------  ---------  -----------
+  B0                 0.0318       0.5285      0.06      0.9522
+  B1                 0.0848       0.0200      4.24      <.0001
+  B2                -0.6608       0.1550     -4.26      <.0001
+  B3                 0.1488       0.1130      1.32      0.1912
+  B4                 1.2089       0.2549      4.74      <.0001
+  B5                 0.0630       0.0471      1.34      0.1839
+  B6                 0.0114       0.0061      1.87      0.0641
+  B7                -0.0279       0.0279     -1.00      0.3202
+  -----------  ------------  ------------  ---------  -----------
+
+                               Heteroscedasticity Test
+
+  Equation      Test             Statistic     DF  Pr > ChiSq  Variables
+  ------------  --------------  ----------  -----  ----------  --------------------
+  wage          White's Test         58.45     29      0.0010  Cross of all vars
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     5
+
+                                                   The CORR Procedure
+
+                                              2  Variables:  wage     age
+
+
+                                                   Simple Statistics
+
+                     Variable         N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                     wage            99     2.72039     0.61311   269.31882     0.40547     3.73767
+                     age             99    44.90909     9.43300        4446    26.00000    60.00000
+
+
+                                        Pearson Correlation Coefficients, N = 99
+                                              Prob > |r| under H0: Rho=0
+
+                                                          wage           age
+
+                                            wage       1.00000      -0.04198
+                                                                      0.6799
+
+                                            age       -0.04198       1.00000
+                                                        0.6799
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     6
+
+
+                                                  The LOESS Procedure
+
+                                              Independent Variable Scaling
+                                                 Scaling applied: None
+
+                                               Statistic             age
+
+                                               Minimum Value    26.00000
+                                               Maximum Value    60.00000
+
+                                                Dependent Variable: wage
+
+                                              Optimal Smoothing Criterion
+
+                                                AICC    Smoothing Parameter
+
+                                             0.08183                1.00000
+
+                                            Selected Smoothing Parameter: 1
+                                                Dependent Variable: wage
+
+                                                      Fit Summary
+
+                                        Fit Method                       kd Tree
+                                        Blending                          Linear
+                                        Number of Observations                99
+                                        Number of Fitting Points               9
+                                        kd Tree Bucket Size                   19
+                                        Degree of Local Polynomials            1
+                                        Smoothing Parameter              1.00000
+                                        Points in Local Neighborhood          99
+                                        Residual Sum of Squares         36.77812
+                                        Trace[L]                         2.40761
+                                        GCV                              0.00394
+                                        AICC                             0.08183
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     7
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: wage                                                
+
+                                         Number of Observations Read        99
+                                         Number of Observations Used        99
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   2   0.07145   0.03573      0.09    0.9110
+                           Error                  96  36.76688   0.38299                    
+                           Corrected Total        98  36.83833                              
+
+                               Root MSE             0.61886    R-Square            0.0019
+                               Dependent Mean       2.72039    Adj R-Sq           -0.0189
+                               Coeff Var           22.74895
+
+                                                  Parameter Estimates                       
+
+                                                   Parameter    Standard                    
+                            Variable         DF     Estimate       Error   t Value  Pr > |t|
+                            ---------  --------  -----------  ----------  --------  --------
+                            Intercept         1      2.64454     1.55019      1.71    0.0913
+                            age               1      0.00675     0.07292      0.09    0.9264
+                            agesqr            1  -0.00010797  0.00082721     -0.13    0.8964
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     8
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                                Dependent Variable: wage                                                
+
+                                         Number of Observations Read        99
+                                         Number of Observations Used        99
+
+                                                 Analysis of Variance                       
+
+                                                       Sum of     Mean
+                           Source                 DF   Squares    Square   F Value    Pr > F
+                           ---------------  --------  --------  --------  --------  --------
+                           Model                   9  27.28043   3.03116     28.23    <.0001
+                           Error                  89   9.55790   0.10739                    
+                           Corrected Total        98  36.83833                              
+
+                               Root MSE             0.32771    R-Square            0.7405
+                               Dependent Mean       2.72039    Adj R-Sq            0.7143
+                               Coeff Var           12.04633
+
+                                                  Parameter Estimates                            
+
+                                             Parameter    Standard                       Variance
+                      Variable         DF     Estimate       Error   t Value  Pr > |t|  Inflation
+                      ---------  --------  -----------  ----------  --------  --------  ---------
+                      Intercept         1      0.80654     0.39760      2.03    0.0455          0
+                      edu               1      0.04234     0.01561      2.71    0.0080    1.59308
+                      famearn           1   0.00001431  0.00000180      7.96    <.0001    2.20550
+                      hr                1  -0.00040091  0.00005837     -6.87    <.0001    1.24607
+                      selfempl          1     -0.45391     0.11616     -3.91    0.0002    1.41895
+                      salaried          1      0.05052     0.08540      0.59    0.5556    1.65174
+                      married           1      0.68108     0.20042      3.40    0.0010    1.43564
+                      numkid            1      0.13182     0.03535      3.73    0.0003    1.30526
+                      age               1      0.00992     0.00452      2.19    0.0309    1.66044
+                      locunemp          1      0.04001     0.02262      1.77    0.0804    1.46240
+
+                                                           Collinearity Diagnostics (intercept adjusted)                                                            
+
+                      Condition  ------------------------------------------------------Proportion of Variation------------------------------------------------------
+  Number  Eigenvalue      Index             edu         famearn            hr        selfempl      salaried       married          numkid           age     locunemp
+--------  ----------  ---------  --------------  --------------  ------------  --------------  ------------  ------------  --------------  ------------  -----------
+       1     2.40906    1.00000         0.05751         0.04194       0.01989      0.00091730       0.05884       0.01912         0.01069       0.03320      0.00765
+       2     1.68515    1.19565      0.00008335         0.03402       0.00651         0.13351       0.00419       0.01698         0.11153       0.07201      0.01659
+       3     1.29339    1.36477         0.00973      0.00006365       0.00249         0.03914       0.01403       0.17273      0.00000268       0.01645      0.27381
+       4     1.04861    1.51571         0.06064         0.00426       0.52231         0.00982       0.01103       0.00439         0.08832       0.02480      0.00129
+       5     0.84198    1.69150      0.00025707         0.04601       0.00542         0.19692       0.09879       0.21620         0.22627       0.00284      0.01778
+       6     0.58212    2.03432         0.45776         0.01011       0.10837         0.04659       0.01434       0.17002         0.07381       0.00952      0.26344
+       7     0.46436    2.27770         0.17425         0.07262       0.14559         0.01081       0.20547       0.02108         0.48361       0.30831      0.00424
+       8     0.40712    2.43256         0.00681      0.00000226       0.04779         0.48859       0.58202       0.00935         0.00159       0.42931      0.00199
+       9     0.26821    2.99700         0.23295         0.79098       0.14163         0.07370       0.01130       0.37013         0.00418       0.10357      0.41321
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026     9
+
+                                                   The CORR Procedure
+
+                                            2  Variables:  wage     famearn
+
+
+                                                   Simple Statistics
+
+                   Variable         N         Mean      Std Dev         Sum     Minimum       Maximum
+
+                   wage            99      2.72039      0.61311   269.31882     0.40547       3.73767
+                   famearn         99  48778.97778  27325.66098     4829119  2403.30000  146603.20000
+
+
+                                        Pearson Correlation Coefficients, N = 99
+                                              Prob > |r| under H0: Rho=0
+
+                                                           wage       famearn
+
+                                          wage          1.00000       0.63937
+                                                                       <.0001
+
+                                          famearn       0.63937       1.00000
+                                                         <.0001
+                                                   The Jenner System             10:48 Thursday, December 31, 2026    10
+
+
+                                                  The PANEL Procedure
+                    Fixed One Way Estimates
+                    Dependent Variable: wage
+
+                              Model Description
+          Estimation Method                    FixOne
+          Number of Cross Sections             33
+          Time Series Length                   3
+
+                               Fit Statistics
+          SSE                    4.3735    DFE                    59
+          MSE                    0.0741    Root MSE           0.2723
+          R-Square               0.8813
+
+                        F Test for No Fixed Effects
+          Num DF     Den DF     F Value     Pr > F
+          ----------------------------------------
+          32         59              5.05     <.0001
+
+                         Parameter Estimates
+          Variable       DF      Estimate    Standard Error    t Value    Pr > |t|
+          ------------------------------------------------------------------------
+          Intercept       1      2.615953          2.237314     1.1692      0.2470
+          edu             0      0.000000                 .          .           .
+          hr              1     -0.000361          0.000089    -4.0691      0.0001
+          selfempl        1     -0.050072          0.248346    -0.2016      0.8409
+          salaried        1      0.094260          0.196247     0.4803      0.6328
+          married         1     -0.072505          0.365433    -0.1984      0.8434
+          numkid          1     -0.037838          0.099486    -0.3803      0.7051
+          age             1      0.029234          0.037585     0.7778      0.4398
+          locunemp        1     -0.045722          0.046639    -0.9803      0.3309
+
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026    11
+
+                                                  The PANEL Procedure
+                    Fixed Two Way Estimates
+                    Dependent Variable: wage
+
+                              Model Description
+          Estimation Method                    FixTwo
+          Number of Cross Sections             33
+          Time Series Length                   3
+
+                               Fit Statistics
+          SSE                    4.3677    DFE                    58
+          MSE                    0.0753    Root MSE           0.2744
+          R-Square               0.8814
+
+                        F Test for No Fixed Effects
+          Num DF     Den DF     F Value     Pr > F
+          ----------------------------------------
+          34         58              4.68     <.0001
+
+                         Parameter Estimates
+          Variable       DF      Estimate    Standard Error    t Value    Pr > |t|
+          ------------------------------------------------------------------------
+          Intercept       1      4.258955          0.612037     6.9587      <.0001
+          edu             0      0.000000                 .          .           .
+          hr              1     -0.000362          0.000089    -4.0428      0.0002
+          selfempl        1     -0.033226          0.257474    -0.1290      0.8978
+          salaried        1      0.100045          0.198880     0.5030      0.6168
+          married         1     -0.082827          0.370171    -0.2238      0.8237
+          numkid          1     -0.037098          0.100308    -0.3698      0.7128
+          age             0      0.000000                 .          .           .
+          locunemp        1     -0.046371          0.047066    -0.9853      0.3286
+
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026    12
+
+                                                  The PANEL Procedure
+                    Fuller and Battese Variance Components (RanOne)
+                    Dependent Variable: wage
+
+                              Model Description
+          Estimation Method                    RanOne
+          Number of Cross Sections             33
+          Time Series Length                   3
+
+                               Fit Statistics
+          SSE                    7.2286    DFE                    90
+          MSE                    0.0803    Root MSE           0.2834
+          R-Square               0.3565
+
+                         Variance Component Estimates
+          Variance Component for Cross Sections        0.127421
+          Variance Component for Error                 0.074128
+
+                       Hausman Test for Random Effects
+          Coefficients     DF     m Value     Pr > m
+          ------------------------------------------
+          7                7          19.98     0.0056
+
+                         Parameter Estimates
+          Variable       DF      Estimate    Standard Error    t Value    Pr > |t|
+          ------------------------------------------------------------------------
+          Intercept       1      0.851683          0.780998     1.0905      0.2784
+          edu             1      0.091871          0.030532     3.0090      0.0034
+          hr              1     -0.000286          0.000072    -3.9551      0.0002
+          selfempl        1     -0.341000          0.177739    -1.9185      0.0582
+          salaried        1      0.253422          0.134520     1.8839      0.0628
+          married         1      0.671927          0.271874     2.4715      0.0153
+          numkid          1      0.035351          0.061633     0.5736      0.5677
+          age             1      0.014401          0.008883     1.6212      0.1085
+          locunemp        1     -0.027121          0.031597    -0.8583      0.3930
+
+
+                                                   The Jenner System             10:48 Thursday, December 31, 2026    13
+
+                                                  The PANEL Procedure
+                    Fuller and Battese Variance Components (RanTwo)
+                    Dependent Variable: wage
+
+                              Model Description
+          Estimation Method                    RanTwo
+          Number of Cross Sections             33
+          Time Series Length                   3
+
+                               Fit Statistics
+          SSE                    7.2409    DFE                    90
+          MSE                    0.0805    Root MSE           0.2836
+          R-Square               0.3570
+
+                         Variance Component Estimates
+          Variance Component for Cross Sections        0.128586
+          Variance Component for Time Series           0.000000
+          Variance Component for Error                 0.075304
+
+                       Hausman Test for Random Effects
+          Coefficients     DF     m Value     Pr > m
+          ------------------------------------------
+          6                6          17.85     0.0066
+
+                         Parameter Estimates
+          Variable       DF      Estimate    Standard Error    t Value    Pr > |t|
+          ------------------------------------------------------------------------
+          Intercept       1      0.849733          0.779798     1.0897      0.2788
+          edu             1      0.091833          0.030477     3.0132      0.0034
+          hr              1     -0.000286          0.000072    -3.9527      0.0002
+          selfempl        1     -0.341981          0.177654    -1.9250      0.0574
+          salaried        1      0.253505          0.134440     1.8856      0.0626
+          married         1      0.673894          0.271790     2.4795      0.0150
+          numkid          1      0.035544          0.061577     0.5772      0.5652
+          age             1      0.014399          0.008869     1.6236      0.1080
+          locunemp        1     -0.027105          0.031582    -0.8582      0.3931
+

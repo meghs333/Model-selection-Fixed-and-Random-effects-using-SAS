@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_hw2_wage_panel",
+  "source_file": "HW2.sas",
+  "source_blob_sha": "d9d501561b7fddf5b7f9581f9939e560928cda0a",
+  "source_commit": "5a9bcb79d709822d827dd8f36d59953a56d2ea16",
+  "notes": "HW2.sas unmodified after a leading DATA step that supplies the first 99 rows of WAGE19.DAT inline as WORK.WAGE19; obs=100 autoexec."
+}
